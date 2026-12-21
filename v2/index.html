@@ -103,15 +103,23 @@ section{padding-top:76px}
 .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#fdf1ec;color:#b2481c}
 .tag.blue{background:#e7f3fa;color:var(--blue)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:20px}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:12px;font-weight:600;font-size:13.5px;border:1px solid #d3e0ea;color:var(--blue);background:#fff;transition:.2s}
-.btn:hover{border-color:var(--blue);background:#f5fafd}
-.btn.primary{background:linear-gradient(135deg,#0b78b3,var(--blue));border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(7,95,145,.25)}
-.btn.primary:hover{filter:brightness(1.07)}
-.mark{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;font-family:inherit;width:100%;text-align:left}
-.mark .box{width:20px;height:20px;border-radius:50%;border:1.5px solid #c3ced8;display:grid;place-items:center;transition:.2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;border:1.5px solid #9cc6df;color:var(--blue);background:#e9f4fb;transition:.2s;cursor:pointer;box-shadow:0 2px 0 #c7deec}
+.btn::after{content:"→";font-weight:700;transition:transform .2s}
+.btn:hover{background:#dcedf8;transform:translateY(-1px)}
+.btn:hover::after{transform:translateX(3px)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.primary{background:linear-gradient(135deg,#0d86c6,var(--blue));border-color:#06507a;color:#fff;box-shadow:0 3px 0 #06476c,0 10px 20px rgba(7,95,145,.28)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.primary:active{box-shadow:0 1px 0 #06476c}
+.tap{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:auto;padding-top:18px;letter-spacing:.02em}
+.tap + .actions{margin-top:0;padding-top:8px}
+@media(max-width:600px){.actions .btn{flex:1 1 100%}}
+.mark{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;background:#fff;border:1.5px dashed #b7c4cf;border-radius:12px;min-height:46px;padding:10px 14px;font-family:inherit;width:100%;transition:.2s}
+.mark:hover{border-style:solid;border-color:var(--ok);color:var(--ok);background:#f2fbf7}
+.mark .box{width:22px;height:22px;border-radius:50%;border:2px solid #9fb0bd;display:grid;place-items:center;transition:.2s}
 .mark .box svg{width:11px;height:11px;opacity:0}
-.card.done .mark{color:var(--ok)}
-.card.done .mark .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.card.done .mark{background:var(--ok);border:1.5px solid var(--ok);color:#fff}
+.card.done .mark .box{background:#fff;border-color:#fff;color:var(--ok)}
 .card.done .mark .box svg{opacity:1}
 .card.done::after{content:"";position:absolute;inset:0;border-radius:20px;box-shadow:inset 0 0 0 2px rgba(31,157,108,.35);pointer-events:none}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin-top:14px;font-size:13.5px}
@@ -150,11 +158,12 @@ section{padding-top:76px}
 .contact:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
 .contact h4{margin:0;font-size:16px}
 .contact small{color:var(--muted);font-size:13px;display:block;margin-top:2px}
-.contact .go{margin-top:auto;font-size:13.5px;font-weight:600;color:var(--blue);display:inline-flex;align-items:center;gap:6px}
+.contact .go{margin-top:auto;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,#0d86c6,var(--blue));display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;box-shadow:0 3px 0 #06476c;transition:.2s}
+.contact:hover .go{filter:brightness(1.08)}
 .contact.dark{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;border:0}
 .contact.dark small{color:rgba(255,255,255,.65)}
-.contact.dark .go{color:var(--gold2)}
-@media(max-width:520px){.contact{flex-direction:row;align-items:center}.contact .go{margin:0 0 0 auto}.contact .go span{display:none}}
+.contact.dark .go{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1e1606;box-shadow:0 3px 0 #8f7238}
+@media(max-width:520px){.contact{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center}.contact .go{grid-column:1/-1}}
 
 /* reference */
 .ref{background:#fff;border-radius:22px;box-shadow:var(--sh1);overflow:hidden}
@@ -165,8 +174,13 @@ summary:hover{background:#f8fafc}
 summary::-webkit-details-marker{display:none}
 summary .ico{width:40px;height:40px;border-radius:12px;box-shadow:none}
 summary .ico svg{width:19px;height:19px}
-summary .chev{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;transition:.25s;color:var(--muted)}
-details[open] summary .chev{transform:rotate(180deg);background:var(--blue);color:#fff}
+summary .chev{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#e9f4fb;border:1.5px solid #9cc6df;color:var(--blue);font-size:13px;font-weight:700;transition:.2s;white-space:nowrap}
+summary .chev::before{content:"View"}
+summary .chev svg{transition:transform .25s}
+summary:hover .chev{background:var(--blue);border-color:var(--blue);color:#fff}
+details[open] summary .chev{background:var(--blue);border-color:var(--blue);color:#fff}
+details[open] summary .chev::before{content:"Close"}
+details[open] summary .chev svg{transform:rotate(180deg)}
 .d{padding:0 24px 24px 80px;color:var(--body);font-size:14.5px}
 .d h5{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:16px 0 6px}
 .d h5:first-child{margin-top:0}
@@ -265,17 +279,17 @@ footer b{color:#fff}
   </div>
 
   <section id="steps">
-    <div class="sh"><div><div class="eyebrow">Stage 01 · First 3 working days</div><h2>Get connected</h2></div><p>Complete these three before anything else. Tap “Mark as done” to track your progress.</p></div>
+    <div class="sh"><div><div class="eyebrow">Stage 01 · First 3 working days</div><h2>Get connected</h2></div><p>Complete these three before anything else. Tap the blue buttons to open each link, then tap “Mark as done”.</p></div>
     <div class="grid">
       <article class="card rv" data-key="groups" data-label="Join WhatsApp groups">
         <div class="top"><div class="ico"><svg class="i"><use href="#i-chat"/></svg></div><span class="tag">Required</span></div>
         <div class="stepno">Step 01</div>
         <h3>Join the company WhatsApp groups</h3>
         <p>Stay updated with announcements, training and Negotiator Affairs news.</p>
-        <div class="actions">
-          <a class="btn primary" href="https://chat.whatsapp.com/BfPILKjP6rF5ccClgMdH34">Announcements</a>
-          <a class="btn" href="https://chat.whatsapp.com/BxqttUdO0qe6AikUBOSPFD">Event &amp; Training</a>
-          <a class="btn" href="https://chat.whatsapp.com/LGshnxSxA8SGDrjroJBvI1">NA Updates</a>
+        <span class="tap">Tap a button to open</span><div class="actions">
+          <a class="btn primary" href="https://chat.whatsapp.com/BfPILKjP6rF5ccClgMdH34">Join Announcements</a>
+          <a class="btn primary" href="https://chat.whatsapp.com/BxqttUdO0qe6AikUBOSPFD">Join Event &amp; Training</a>
+          <a class="btn primary" href="https://chat.whatsapp.com/LGshnxSxA8SGDrjroJBvI1">Join NA Updates</a>
         </div>
         <button class="mark"><span class="box"><svg class="i"><use href="#i-check"/></svg></span>Mark as done</button>
       </article>
@@ -284,7 +298,7 @@ footer b{color:#fff}
         <div class="stepno">Step 02</div>
         <h3>Return the Acknowledgement &amp; Indemnity Form</h3>
         <p>Download, sign and email it to HR. Keep a copy for your records.</p>
-        <div class="actions">
+        <span class="tap">Tap a button to open</span><div class="actions">
           <a class="btn primary" href="https://drive.google.com/file/d/1hIIyO7xeFzy7l_z6sBQHltCpIcA282SR/view?usp=drive_link">Download form</a>
           <a class="btn" href="mailto:hr@propnexmalaysia.net?subject=Completed%20Mandatory%20Form">Email to HR</a>
         </div>
@@ -295,7 +309,7 @@ footer b{color:#fff}
         <div class="stepno">Step 03</div>
         <h3>Read the PDPA memo</h3>
         <p>How we collect, use and protect client and prospect data, the right way.</p>
-        <div class="actions"><a class="btn primary" href="https://drive.google.com/file/d/1ks0U7xJsPzaVBvD1OkX4sbBSpl0rRKC9/view?usp=drive_link">Read the memo</a></div>
+        <span class="tap">Tap a button to open</span><div class="actions"><a class="btn primary" href="https://drive.google.com/file/d/1ks0U7xJsPzaVBvD1OkX4sbBSpl0rRKC9/view?usp=drive_link">Read the memo</a></div>
         <button class="mark"><span class="box"><svg class="i"><use href="#i-check"/></svg></span>Mark as done</button>
       </article>
     </div>
@@ -315,7 +329,7 @@ footer b{color:#fff}
             <span><svg class="i"><use href="#i-pin"/></svg></span><div>B-21-3, Block B, Jaya One</div>
             <span><svg class="i"><use href="#i-shirt"/></svg></span><div>White shirt, black bottoms, black covered shoes</div>
           </div>
-          <div class="actions"><a class="btn primary" href="https://forms.gle/B93D1Xa5xJb9Tkhw5">Book a session</a></div>
+          <span class="tap">Tap a button to open</span><div class="actions"><a class="btn primary" href="https://forms.gle/B93D1Xa5xJb9Tkhw5">Book a session</a></div>
           <button class="mark"><span class="box"><svg class="i"><use href="#i-check"/></svg></span>Mark as done</button>
         </div>
       </article>
@@ -329,7 +343,7 @@ footer b{color:#fff}
             <span><svg class="i"><use href="#i-grad"/></svg></span><div>2-day NCC course with an LPEPH-appointed association</div>
             <span><svg class="i"><use href="#i-doc"/></svg></span><div>Contract for Service, NRIC, photo, certificates</div>
           </div>
-          <div class="actions"><a class="btn primary" href="https://wa.me/60123808954">Contact NA to start</a><a class="btn" href="#reference">View steps</a></div>
+          <span class="tap">Tap a button to open</span><div class="actions"><a class="btn primary" href="https://wa.me/60123808954">Contact NA to start</a><a class="btn" href="#reference">View steps</a></div>
           <button class="mark"><span class="box"><svg class="i"><use href="#i-check"/></svg></span>Mark as done</button>
         </div>
       </article>
@@ -349,10 +363,10 @@ footer b{color:#fff}
   <section id="contacts">
     <div class="sh"><div><div class="eyebrow">Directory</div><h2>Key contacts</h2></div><p>The teams you'll work with most in your first months.</p></div>
     <div class="cgrid">
-      <a class="contact rv" href="https://wa.me/60179497954"><div class="ico"><svg class="i"><use href="#i-grad"/></svg></div><div><h4>Event &amp; Training</h4><small>Courses, schedules, events</small></div><span class="go"><span>Chat</span><svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
-      <a class="contact rv" href="https://wa.me/60126008954"><div class="ico"><svg class="i"><use href="#i-laptop"/></svg></div><div><h4>IT Support</h4><small>Portal, PropNex app, VOM</small></div><span class="go"><span>Chat</span><svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
-      <a class="contact rv" href="https://wa.me/60126056467"><div class="ico gold"><svg class="i"><use href="#i-spark"/></svg></div><div><h4>Marketing</h4><small>Posters, videos, studio</small></div><span class="go"><span>Chat</span><svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
-      <a class="contact dark rv" href="https://drive.google.com/file/d/1bDeXcCd6XlvXkzJ4FjkEq42_n6iBpwi7/view?usp=drive_link"><div class="ico gold"><svg class="i"><use href="#i-users"/></svg></div><div><h4>All departments</h4><small>Admin, subsales, projects, claims</small></div><span class="go"><span>Directory</span><svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
+      <a class="contact rv" href="https://wa.me/60179497954"><div class="ico"><svg class="i"><use href="#i-grad"/></svg></div><div><h4>Event &amp; Training</h4><small>Courses, schedules, events</small></div><span class="go"><span>Chat on WhatsApp</span><svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
+      <a class="contact rv" href="https://wa.me/60126008954"><div class="ico"><svg class="i"><use href="#i-laptop"/></svg></div><div><h4>IT Support</h4><small>Portal, PropNex app, VOM</small></div><span class="go"><span>Chat on WhatsApp</span><svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
+      <a class="contact rv" href="https://wa.me/60126056467"><div class="ico gold"><svg class="i"><use href="#i-spark"/></svg></div><div><h4>Marketing</h4><small>Posters, videos, studio</small></div><span class="go"><span>Chat on WhatsApp</span><svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
+      <a class="contact dark rv" href="https://drive.google.com/file/d/1bDeXcCd6XlvXkzJ4FjkEq42_n6iBpwi7/view?usp=drive_link"><div class="ico gold"><svg class="i"><use href="#i-users"/></svg></div><div><h4>All departments</h4><small>Admin, subsales, projects, claims</small></div><span class="go"><span>Open directory</span><svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
     </div>
   </section>
 
