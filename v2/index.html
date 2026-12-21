@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a2d47">
+<title>PropNex Malaysia · Welcome</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23075f91'/%3E%3Cpath d='M32 10 51 29H13z' fill='%230aa9e0'/%3E%3Cpath d='M13 33h38l-6 6H19zm8 10h22l-5 5H26zm8 9h6l-3 3z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#0a2d47;--blue:#075f91;--ink:#14212b;--muted:#5b6b78;--line:#e3e9ee;--bg:#f4f7f9;--ok:#15916b;--wa:#25d366}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue)}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(160deg,rgba(10,45,71,.92),rgba(7,95,145,.78)),url("https://d2pe9phj4tmsjo.cloudfront.net/uploads/images/About+Top+Background.png") center/cover,var(--navy);color:#fff;padding:28px 0 34px}
+header .logo{height:44px;margin-bottom:26px;background:#fff;padding:8px 14px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#9fdcf5;margin-bottom:8px}
+h1{font-size:clamp(34px,8vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+header p{margin:0;color:#d4e5f1}
+h2{font-size:20px;color:var(--navy);margin:32px 0 4px}
+.hint{color:var(--muted);font-size:15px;margin:0 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px}
+.step{display:flex;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2px solid #b9c7d2;border-radius:8px;flex:none;margin:0;cursor:pointer;display:grid;place-items:center}
+.step input:checked{background:var(--ok);border-color:var(--ok)}
+.step input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.step b{display:block}
+.step.done b{color:var(--muted);text-decoration:line-through}
+.step small{display:block;color:var(--muted);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-block;padding:8px 13px;border-radius:10px;border:1px solid #c9dbe7;background:#fff;color:var(--blue);font-weight:700;font-size:14px;text-decoration:none}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.sm{padding:6px 12px;font-size:13px}
+.bar{height:6px;background:var(--line);border-radius:9px;margin:14px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#35d39a;transition:width .3s}
+#count{font-size:14px;color:#cfe3f0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row small{display:block;color:var(--muted);font-size:13px}
+.row .btns{margin:0;flex:none}
+details{border-bottom:1px solid var(--line)}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;padding:15px 18px;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:#0aa9e0;font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+.d{padding:0 18px 16px;font-size:15px}
+.d ol,.d ul{margin:4px 0;padding-left:20px}
+.d li{margin:4px 0}
+footer{color:var(--muted);font-size:14px;padding:30px 0 90px;text-align:center}
+.fab{position:fixed;right:16px;bottom:16px;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@media(max-width:520px){.row{padding:12px 14px}.row small{font-size:12.5px}}
+.leader{display:flex;gap:16px;align-items:flex-start;padding:18px;margin-top:22px}
+.avatar{width:58px;height:58px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--blue),#0aa9e0);color:#fff;font-weight:800;display:grid;place-items:center;overflow:hidden;font-size:20px}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.leader q{display:block;font-size:15.5px;quotes:none}
+.leader .who{margin-top:8px;font-size:13.5px;color:var(--muted)}
+.leader .who b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img class="logo" src="../assets/propnex-malaysia-logo.png" alt="PropNex Malaysia" onerror="this.remove()">
+    <div class="eyebrow">New Joiner Hub</div>
+    <h1>Welcome to PropNex!</h1>
+    <p>Do these 5 things to get started. Tick each one when it's done.</p>
+    <div class="bar"><i id="bar"></i></div>
+    <div id="count">0 of 5 done</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="card leader">
+  <div class="avatar"><img src="../assets/leader.jpg" alt="" onerror="this.remove()">PN</div>
+  <div><q>Welcome to the PropNex family! Your first few days are about getting set up, so take them one step at a time. Our team is here to help you every step of the way.</q>
+  <div class="who"><b>[Leader name]</b> · [Title], PropNex Malaysia</div></div>
+</div>
+
+<h2>1. Your first 3 days</h2>
+<p class="hint">Need help with any step? WhatsApp Negotiator Affairs (NA).</p>
+<div class="card">
+  <label class="step" data-key="groups"><input type="checkbox">
+    <div><b>Join 3 WhatsApp groups</b><small>Announcements, Event &amp; Training, NA Updates.</small>
+      <div class="btns">
+        <a class="btn go" href="https://chat.whatsapp.com/BfPILKjP6rF5ccClgMdH34">Announcement</a>
+        <a class="btn go" href="https://chat.whatsapp.com/BxqttUdO0qe6AikUBOSPFD">Event &amp; Training</a>
+        <a class="btn go" href="https://chat.whatsapp.com/LGshnxSxA8SGDrjroJBvI1">NA Updates</a>
+      </div></div></label>
+  <label class="step" data-key="form"><input type="checkbox">
+    <div><b>Sign and email the new joiner form</b><small>Download, sign, then email it to hr@propnexmalaysia.net.</small>
+      <div class="btns">
+        <a class="btn go" href="https://drive.google.com/file/d/1hIIyO7xeFzy7l_z6sBQHltCpIcA282SR/view?usp=drive_link">Download form</a>
+        <a class="btn" href="mailto:hr@propnexmalaysia.net?subject=Completed%20Mandatory%20Form">Email it</a>
+      </div></div></label>
+  <label class="step" data-key="pdpa"><input type="checkbox">
+    <div><b>Read the PDPA memo</b><small>How to handle client data the right way.</small>
+      <div class="btns"><a class="btn go" href="https://drive.google.com/file/d/1ks0U7xJsPzaVBvD1OkX4sbBSpl0rRKC9/view?usp=drive_link">Read memo</a></div></div></label>
+</div>
+
+<h2>2. Your first month</h2>
+<div class="card">
+  <label class="step" data-key="photo"><input type="checkbox">
+    <div><b>Book your corporate photoshoot</b><small>Tuesdays, 11 AM–1 PM at B-21-3, Block B, Jaya One. Wear a white shirt, black bottoms and black covered shoes.</small>
+      <div class="btns"><a class="btn go" href="https://forms.gle/B93D1Xa5xJb9Tkhw5">Book a slot</a></div></div></label>
+  <label class="step" data-key="ren"><input type="checkbox">
+    <div><b>Start your REN / PEA registration</b><small>WhatsApp NA first. They'll tell you which documents you need. The full steps are under "Registration details" below.</small>
+      <div class="btns"><a class="btn go" href="https://wa.me/60123808954">WhatsApp NA</a></div></div></label>
+</div>
+
+<h2>Who to contact</h2>
+<p class="hint">Not sure? Start with NA.</p>
+<div class="card">
+  <div class="row"><div><b>Negotiator Affairs (NA)</b><small>Joining, REN/PEA, photoshoot, name cards · Mon–Fri 8 AM–5 PM</small></div><div class="btns"><a class="btn sm" href="https://wa.me/60123808954">Chat</a></div></div>
+  <div class="row"><div><b>Event &amp; Training</b><small>Courses and events</small></div><div class="btns"><a class="btn sm" href="https://wa.me/60179497954">Chat</a></div></div>
+  <div class="row"><div><b>IT Support</b><small>Portal, PropNex app, VOM, Sales Suites</small></div><div class="btns"><a class="btn sm" href="https://wa.me/60126008954">Chat</a></div></div>
+  <div class="row"><div><b>Marketing</b><small>Posters, videos, studio</small></div><div class="btns"><a class="btn sm" href="https://wa.me/60126056467">Chat</a></div></div>
+  <div class="row"><div><b>All other departments</b><small>Admin, subsales, projects, claims, operations</small></div><div class="btns"><a class="btn sm" href="https://drive.google.com/file/d/1bDeXcCd6XlvXkzJ4FjkEq42_n6iBpwi7/view?usp=drive_link">Open</a></div></div>
+</div>
+
+<h2>When you need it</h2>
+<p class="hint">Open only what applies to you.</p>
+<div class="card">
+  <details><summary>Registration details (REN / PEA)</summary><div class="d">
+    <p><b>New REN, Malaysian</b></p>
+    <ol>
+      <li>Pass the 2-day NCC with an LPEPH-appointed association (RM648).</li>
+      <li>Send the NCC certificate to NA and sign the Contract for Service.</li>
+      <li>Then get a recent bankruptcy report.</li>
+      <li>Give NA your NRIC (front &amp; back), passport photo and education certificate. NA submits for you.</li>
+    </ol>
+    <p><b>New REN, non-Malaysian:</b> same steps, plus passport, work permit stating "Real Estate Negotiator at PropNex Realty Sdn Bhd" (Resident Pass or Spouse Visa only), Diploma or higher and a Statutory Declaration.</p>
+    <p><b>PEA, or moving from another agency:</b> WhatsApp NA for your steps.</p>
+  </div></details>
+  <details><summary>Name cards</summary><div class="d">
+    You can order once your REN/PEA is active, your move to PropNex is approved, and you've done the photoshoot. NA will send you the link. Your first 2 boxes are free. Order by Wednesday 12 noon; printing takes up to 7 working days.
+  </div></details>
+  <details><summary>More WhatsApp groups (optional)</summary><div class="d">
+    <p>Each topic may have several links. They're the same group, so join just one.</p>
+    <div class="btns">
+      <a class="btn" href="https://chat.whatsapp.com/EJ1hM606bPaIckZpQ6KyFx">ABC Listing</a>
+      <a class="btn" href="https://chat.whatsapp.com/F9FgeQpi8SsGcJS9gSicEA">PropNex Listing</a>
+      <a class="btn" href="https://chat.whatsapp.com/GnUec1ERU7WA6SyEQEpmd9">Project</a>
+      <a class="btn" href="https://chat.whatsapp.com/CfqMqqBsqwh55osDPyJKwC?s=sw&amp;p=a&amp;mlu=4&amp;ilr=4">Open House</a>
+      <a class="btn" href="https://chat.whatsapp.com/LvIECiHw4L55nWAn5AlaDn">Area Focus</a>
+      <a class="btn" href="https://chat.whatsapp.com/D8GnG2Vbt5O8Y2zTpqDDKB">Sector Focus</a>
+    </div>
+  </div></details>
+  <details><summary>Fees</summary><div class="d">
+    <ul>
+      <li>Joining fee: RM388 (non-refundable)</li>
+      <li>NCC course: RM648 (incl. SST)</li>
+      <li>Moving from another agency: RM100</li>
+      <li>Name card reprints: from RM45</li>
+    </ul>
+    Only pay into PropNex Realty Sdn Bhd accounts. NA will give you the details.
+  </div></details>
+  <details><summary>Licence renewal</summary><div class="d">
+    Renewals run October to March each year. NA will remind you what to do, and you'll need to attend RRP (REN) or complete CPD hours (PEA) first.
+  </div></details>
+</div>
+
+</main>
+
+<footer>If anything here differs from the latest company memo, follow the memo.<br>Last updated: [DD Month YYYY]</footer>
+<a class="fab" href="https://wa.me/60123808954">💬 Ask NA</a>
+
+<script>
+(function(){
+  var KEY='pn-welcome-simple',saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  function update(){
+    var d=0;steps.forEach(function(s){var c=s.querySelector('input').checked;s.classList.toggle('done',c);if(c)d++;});
+    document.getElementById('count').textContent=d===steps.length?'All done. Welcome aboard! 🎉':d+' of '+steps.length+' done';
+    document.getElementById('bar').style.width=(d/steps.length*100)+'%';
+  }
+  steps.forEach(function(s){
+    var b=s.querySelector('input');b.checked=!!saved[s.dataset.key];
+    b.addEventListener('change',function(){saved[s.dataset.key]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}update();});
+    [].forEach.call(s.querySelectorAll('a'),function(a){a.addEventListener('click',function(e){e.stopPropagation();});});
+  });
+  update();
+})();
+</script>
+</body>
+</html>
