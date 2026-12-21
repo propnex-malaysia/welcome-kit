@@ -151,19 +151,17 @@ section{padding-top:76px}
 @media(max-width:760px){.band{grid-template-columns:1fr;padding:32px 26px}}
 
 /* contacts */
-.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:900px){.cgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.cgrid{grid-template-columns:1fr}}
-.contact{background:#fff;border-radius:18px;padding:22px;box-shadow:var(--sh1);display:flex;flex-direction:column;gap:14px;transition:.25s;border:1px solid rgba(228,233,238,.7)}
-.contact:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
-.contact h4{margin:0;font-size:16px}
+@media(max-width:600px){.cgrid{grid-template-columns:1fr}}
+.contact{background:#fff;border-radius:18px;padding:20px;box-shadow:var(--sh1);display:flex;flex-direction:column;gap:16px;transition:.25s;border:1px solid rgba(228,233,238,.7)}
+.contact:hover{box-shadow:var(--sh2)}
+.chead{display:flex;gap:14px;align-items:center}
+.chead .ico{width:44px;height:44px;border-radius:13px}
+.contact h4{margin:0;font-size:15.5px}
 .contact small{color:var(--muted);font-size:13px;display:block;margin-top:2px}
-.contact .go{margin-top:auto;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,#0d86c6,var(--blue));display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;box-shadow:0 3px 0 #06476c;transition:.2s}
-.contact:hover .go{filter:brightness(1.08)}
-.contact.dark{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;border:0}
-.contact.dark small{color:rgba(255,255,255,.65)}
-.contact.dark .go{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1e1606;box-shadow:0 3px 0 #8f7238}
-@media(max-width:520px){.contact{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center}.contact .go{grid-column:1/-1}}
+.cbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.cbtns .btn{flex:1 1 auto;min-height:42px;padding:9px 14px;font-size:13.5px}
 
 /* reference */
 .ref{background:#fff;border-radius:22px;box-shadow:var(--sh1);overflow:hidden}
@@ -245,7 +243,7 @@ footer b{color:#fff}
         <p class="lead">Five simple steps to get you set up, registered and ready to serve your first client.</p>
         <div class="cta">
           <a class="pill-btn btn-gold" href="#steps">Start onboarding <svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a>
-          <a class="pill-btn glass" href="#contacts">Key contacts</a>
+          <a class="pill-btn glass" href="#contacts">All contacts</a>
         </div>
       </div>
       <div class="glass-card">
@@ -361,13 +359,19 @@ footer b{color:#fff}
   </div>
 
   <section id="contacts">
-    <div class="sh"><div><div class="eyebrow">Directory</div><h2>Key contacts</h2></div><p>The teams you'll work with most in your first months.</p></div>
+    <div class="sh"><div><div class="eyebrow">Directory</div><h2>All department contacts</h2></div><p>Tap to WhatsApp, call or email the right team directly. Not sure who? Start with NA.</p></div>
     <div class="cgrid">
-      <a class="contact rv" href="https://wa.me/60179497954"><div class="ico"><svg class="i"><use href="#i-grad"/></svg></div><div><h4>Event &amp; Training</h4><small>Courses, schedules, events</small></div><span class="go"><span>Chat on WhatsApp</span><svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
-      <a class="contact rv" href="https://wa.me/60126008954"><div class="ico"><svg class="i"><use href="#i-laptop"/></svg></div><div><h4>IT Support</h4><small>Portal, PropNex app, VOM</small></div><span class="go"><span>Chat on WhatsApp</span><svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
-      <a class="contact rv" href="https://wa.me/60126056467"><div class="ico gold"><svg class="i"><use href="#i-spark"/></svg></div><div><h4>Marketing</h4><small>Posters, videos, studio</small></div><span class="go"><span>Chat on WhatsApp</span><svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
-      <a class="contact dark rv" href="https://drive.google.com/file/d/1bDeXcCd6XlvXkzJ4FjkEq42_n6iBpwi7/view?usp=drive_link"><div class="ico gold"><svg class="i"><use href="#i-users"/></svg></div><div><h4>All departments</h4><small>Admin, subsales, projects, claims</small></div><span class="go"><span>Open directory</span><svg class="i" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span></a>
+      <div class="contact rv"><div class="chead"><div class="ico gold"><svg class="i"><use href="#i-users"/></svg></div><div><h4>Negotiator Affairs (NA)</h4><small>Joining, REN/PEA, photoshoot, name cards</small></div></div><div class="cbtns"><a class="btn primary" href="https://wa.me/60123808954">WhatsApp</a><a class="btn" href="mailto:hr@propnexmalaysia.net">Email</a></div></div>
+      <div class="contact rv"><div class="chead"><div class="ico navy"><svg class="i"><use href="#i-doc"/></svg></div><div><h4>Administration</h4><small>Office, courier, LOF, merchandise</small></div></div><div class="cbtns"><a class="btn primary" href="tel:+60379542233">Call 03-7954 2233</a><a class="btn" href="mailto:info@propnex.com">Email</a></div></div>
+      <div class="contact rv"><div class="chead"><div class="ico "><svg class="i"><use href="#i-wallet"/></svg></div><div><h4>Subsales: Sales &amp; Claims</h4><small>Cases, LOF, claims, payout</small></div></div><div class="cbtns"><a class="btn primary" href="https://wa.me/60176384941">Sales</a><a class="btn" href="https://wa.me/60176552308">Claims</a></div></div>
+      <div class="contact rv"><div class="chead"><div class="ico "><svg class="i"><use href="#i-pin"/></svg></div><div><h4>Subsales: Sector</h4><small>Open house, auction, sector training</small></div></div><div class="cbtns"><a class="btn primary" href="https://wa.me/60127922527">WhatsApp</a><a class="btn" href="mailto:propnexsubsales@propnexmalaysia.net">Email</a></div></div>
+      <div class="contact rv"><div class="chead"><div class="ico "><svg class="i"><use href="#i-badge"/></svg></div><div><h4>Project Sales &amp; Claims</h4><small>Submission, booking, claims, payout</small></div></div><div class="cbtns"><a class="btn primary" href="https://wa.me/60177017954">Project sales</a><a class="btn" href="https://wa.me/60126533241">Project claims</a></div></div>
+      <div class="contact rv"><div class="chead"><div class="ico "><svg class="i"><use href="#i-grad"/></svg></div><div><h4>Event &amp; Training</h4><small>Registration, schedule, event updates</small></div></div><div class="cbtns"><a class="btn primary" href="https://wa.me/60179497954">Hotline 1</a><a class="btn" href="https://wa.me/60129855066">Hotline 2</a></div></div>
+      <div class="contact rv"><div class="chead"><div class="ico navy"><svg class="i"><use href="#i-refresh"/></svg></div><div><h4>Operations</h4><small>Overriding, awards, SOP, listings, branches</small></div></div><div class="cbtns"><a class="btn primary" href="https://wa.me/60129577464">Najwa</a><a class="btn" href="https://wa.me/601111406766">Tasha</a><a class="btn" href="https://wa.me/60147220434">Winnie</a><a class="btn" href="https://wa.me/60122127081">Kame</a><a class="btn" href="https://wa.me/60129132231">Yaya</a></div></div>
+      <div class="contact rv"><div class="chead"><div class="ico "><svg class="i"><use href="#i-laptop"/></svg></div><div><h4>IT Support</h4><small>Portal, PropNex app, VOM, Sales Suites</small></div></div><div class="cbtns"><a class="btn primary" href="https://wa.me/60126008954">WhatsApp</a><a class="btn" href="mailto:operations@propnexmalaysia.net">Email</a></div></div>
+      <div class="contact rv"><div class="chead"><div class="ico gold"><svg class="i"><use href="#i-spark"/></svg></div><div><h4>Marketing</h4><small>Posters, videos, studio rental</small></div></div><div class="cbtns"><a class="btn primary" href="https://wa.me/60126056467">WhatsApp</a></div></div>
     </div>
+    <div style="margin-top:18px;display:flex;justify-content:center"><a class="btn" href="https://drive.google.com/file/d/1bDeXcCd6XlvXkzJ4FjkEq42_n6iBpwi7/view?usp=drive_link">Download full directory (PDF)</a></div>
   </section>
 
   <section id="reference">
