@@ -533,14 +533,15 @@ footer b{color:#fff}
   update();
 
   // video: modal player (vertical on phones when available)
-  var VERTICAL_SRC=''; // set to '../assets/welcome-video-vertical.mp4' once ready
+  var VERTICAL_SRC='../assets/welcome-video-vertical.mp4';
+  var VERTICAL_POSTER='../assets/welcome-video-vertical-poster.jpg',LAND_POSTER='../assets/welcome-video-poster.jpg';
   var LAND_SRC='../assets/welcome-video.mp4';
   var modal=document.getElementById('vmodal'),mv=document.getElementById('mv'),inline=document.getElementById('wv');
   function openVideo(){
     var phone=window.matchMedia('(max-width:700px)').matches;
     var src=(phone&&VERTICAL_SRC)?VERTICAL_SRC:LAND_SRC;
     if(inline&&!inline.paused)inline.pause();
-    if(mv.getAttribute('src')!==src)mv.setAttribute('src',src);
+    if(mv.getAttribute('src')!==src){mv.setAttribute('poster',src===VERTICAL_SRC?VERTICAL_POSTER:LAND_POSTER);mv.setAttribute('src',src);}
     modal.hidden=false;document.body.style.overflow='hidden';
     var pr=mv.play();if(pr&&pr.catch)pr.catch(function(){});
   }
