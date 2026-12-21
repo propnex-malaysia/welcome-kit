@@ -137,6 +137,26 @@ section{padding-top:76px}
 
 
 
+
+/* watch first + modal */
+@media(max-width:700px){.wv-desk{display:none!important}}
+.watch-first{display:flex;align-items:center;gap:14px;width:100%;max-width:440px;margin:0 0 22px;padding:10px;border-radius:18px;border:1.5px solid rgba(232,207,150,.6);background:linear-gradient(135deg,rgba(232,207,150,.18),rgba(255,255,255,.06));color:#fff;cursor:pointer;text-align:left;font-family:inherit;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:.2s;animation:wfpulse 2.6s ease-in-out infinite}
+.watch-first:hover{transform:translateY(-2px);border-color:var(--gold2)}
+@keyframes wfpulse{0%,100%{box-shadow:0 12px 30px rgba(0,0,0,.25),0 0 0 0 rgba(232,207,150,.45)}50%{box-shadow:0 12px 30px rgba(0,0,0,.25),0 0 0 8px rgba(232,207,150,0)}}
+.wf-thumb{position:relative;width:118px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;flex:none;background:#000}
+.wf-thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.wf-thumb i{position:absolute;inset:0;margin:auto;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1e1606;display:grid;place-items:center}
+.wf-thumb i svg{margin-left:3px}
+.wf-txt small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.wf-txt b{display:block;font-size:18px;margin:2px 0}
+.wf-txt em{font-style:normal;font-size:13px;color:rgba(255,255,255,.75)}
+@media(max-width:600px){.watch-first{max-width:none;padding:12px}.wf-thumb{width:110px}.wf-txt b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.watch-first{animation:none}}
+.vmodal{position:fixed;inset:0;z-index:100;background:rgba(3,10,18,.96);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.vmodal[hidden]{display:none}
+.vmodal video{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:14px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.vclose{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer;z-index:2}
+
 /* video */
 .video{margin-top:56px;display:grid;grid-template-columns:.8fr 1.4fr;gap:36px;align-items:center;background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:26px;padding:30px;box-shadow:var(--sh2);color:#fff}
 .video .eyebrow{color:var(--gold2)}
@@ -272,12 +292,16 @@ footer b{color:#fff}
     </div>
     <div class="hero-grid">
       <div>
+        <button class="watch-first" data-play aria-label="Watch the 60-second welcome video">
+          <span class="wf-thumb"><img src="../assets/welcome-video-poster.jpg" alt=""><i><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></i></span>
+          <span class="wf-txt"><small>Start here</small><b>▶ Watch first · 60 sec</b><em>Your 5 steps, explained</em></span>
+        </button>
         <span class="badge"><svg class="i" style="width:14px;height:14px"><use href="#i-spark"/></svg>New Joiner Hub</span>
         <h1>Welcome to <em>PropNex</em>,<br>your journey starts here.</h1>
         <p class="lead">Five simple steps to get you set up, registered and ready to serve your first client.</p>
         <div class="cta">
           <a class="pill-btn btn-gold" href="#steps">Start onboarding <svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a>
-          <a class="pill-btn glass" href="#video">▶ Watch video</a>
+          <button class="pill-btn glass wv-desk" data-play style="font:inherit;font-weight:600;font-size:14px;color:#fff;cursor:pointer">▶ Watch video</button>
           <a class="pill-btn glass" href="#contacts">All contacts</a>
         </div>
       </div>
@@ -317,7 +341,7 @@ footer b{color:#fff}
       <video id="wv" controls playsinline preload="none" poster="../assets/welcome-video-poster.jpg">
         <source src="../assets/welcome-video.mp4" type="video/mp4">
       </video>
-      <button class="vplay" id="vplay" aria-label="Play the welcome video"><span><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><b>Play video · 1:00</b></button>
+      <button class="vplay" id="vplay" data-play aria-label="Play the welcome video"><span><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><b>Play video · 1:00</b></button>
     </div>
   </div>
 
@@ -474,6 +498,11 @@ footer b{color:#fff}
   </div>
 </footer>
 
+
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Welcome video" hidden>
+  <button class="vclose" id="vclose" aria-label="Close video">✕</button>
+  <video id="mv" controls playsinline preload="none"></video>
+</div>
 <a class="fab" href="https://wa.me/60123808954"><svg class="i"><use href="#i-wa"/></svg>Ask NA</a>
 
 <script>
@@ -503,10 +532,24 @@ footer b{color:#fff}
   });
   update();
 
-  // video play overlay
-  var wv=document.getElementById('wv'),vp=document.getElementById('vplay');
-  if(wv&&vp){vp.addEventListener('click',function(){vp.classList.add('hide');wv.play();});
-    wv.addEventListener('play',function(){vp.classList.add('hide')});}
+  // video: modal player (vertical on phones when available)
+  var VERTICAL_SRC=''; // set to '../assets/welcome-video-vertical.mp4' once ready
+  var LAND_SRC='../assets/welcome-video.mp4';
+  var modal=document.getElementById('vmodal'),mv=document.getElementById('mv'),inline=document.getElementById('wv');
+  function openVideo(){
+    var phone=window.matchMedia('(max-width:700px)').matches;
+    var src=(phone&&VERTICAL_SRC)?VERTICAL_SRC:LAND_SRC;
+    if(inline&&!inline.paused)inline.pause();
+    if(mv.getAttribute('src')!==src)mv.setAttribute('src',src);
+    modal.hidden=false;document.body.style.overflow='hidden';
+    var pr=mv.play();if(pr&&pr.catch)pr.catch(function(){});
+  }
+  function closeVideo(){mv.pause();modal.hidden=true;document.body.style.overflow='';}
+  [].forEach.call(document.querySelectorAll('[data-play]'),function(b){b.addEventListener('click',function(e){e.preventDefault();openVideo();});});
+  document.getElementById('vclose').addEventListener('click',closeVideo);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeVideo();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeVideo();});
+  mv.addEventListener('ended',closeVideo);
   // reveal on scroll
   var els=[].slice.call(document.querySelectorAll('.rv'));
   if('IntersectionObserver' in window){
