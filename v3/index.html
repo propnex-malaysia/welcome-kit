@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070f1a">
+<title>PropNex Malaysia · Your Onboarding Journey</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23075f91'/%3E%3Cpath d='M32 10 51 29H13z' fill='%230aa9e0'/%3E%3Cpath d='M13 33h38l-6 6H19zm8 10h22l-5 5H26zm8 9h6l-3 3z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070f1a;--bg2:#0b1726;--panel:#0f1f33;--panel2:#132a44;--edge:rgba(255,255,255,.08);
+  --text:#eef3f8;--soft:#a9b7c6;--dim:#6f8196;
+  --gold:#d8b26a;--gold2:#f1d9a3;--sky:#2bb8f0;--blue:#0a6fa8;--ok:#36d399;--wa:#25d366;
+  --serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+@media(max-width:600px){.wrap{padding:0 18px}}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ambient background */
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(700px 500px at 10% -5%,rgba(43,184,240,.16),transparent 60%),
+             radial-gradient(600px 500px at 100% 30%,rgba(216,178,106,.10),transparent 60%),
+             radial-gradient(700px 600px at 30% 100%,rgba(10,111,168,.14),transparent 60%)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at 50% 20%,#000 0,transparent 70%)}
+main,header,footer{position:relative;z-index:1}
+
+/* ---------- HERO ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;height:84px}
+.logo{background:#fff;border-radius:10px;padding:7px 12px;display:flex}
+.logo img{height:28px;display:block}
+.logo span{display:none;color:#0b2239;font-weight:800}
+.ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--edge);background:rgba(255,255,255,.04);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;transition:.2s}
+.ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;padding:50px 0 80px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7.4vw,92px);line-height:.98;letter-spacing:-.02em;margin:22px 0 22px}
+h1 .g{background:linear-gradient(100deg,var(--gold2),var(--gold) 45%,#b88a3e);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+.hero p{color:var(--soft);font-size:17.5px;max-width:470px;margin:0 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:13px 22px;border-radius:14px;font-weight:700;font-size:15px;transition:.2s;cursor:pointer;border:0;font-family:inherit}
+.b-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1407;box-shadow:0 10px 30px rgba(216,178,106,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.b-gold:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(216,178,106,.4)}
+.b-line{border:1.5px solid rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.04)}
+.b-line:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:44px;padding:24px 0 56px}}
+
+/* Welcome pass */
+.pass-wrap{perspective:1200px}
+.pass{position:relative;border-radius:26px;padding:28px;overflow:hidden;color:#fff;
+  background:linear-gradient(145deg,#12385a 0%,#0b2239 55%,#0a1828 100%);
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);
+  transform:rotateY(-10deg) rotateX(6deg);transition:transform .6s ease}
+.pass:hover{transform:rotateY(0) rotateX(0)}
+.pass::before{content:"";position:absolute;inset:0;background:
+   url("https://d2pe9phj4tmsjo.cloudfront.net/uploads/images/About+Top+Background.png") center/cover;opacity:.16;mix-blend-mode:luminosity}
+.pass::after{content:"";position:absolute;top:-60%;left:-30%;width:60%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:rotate(20deg);animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-40%}100%{left:130%}}
+.pass>*{position:relative;z-index:1}
+.pass-top{display:flex;justify-content:space-between;align-items:flex-start}
+.pass-top small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.pass-top b{font-family:var(--serif);font-weight:400;font-size:26px;display:block;margin-top:4px}
+.chip{width:46px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--gold2),var(--gold));position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.chip::before,.chip::after{content:"";position:absolute;left:8px;right:8px;height:1px;background:rgba(0,0,0,.25)}
+.chip::before{top:12px}.chip::after{bottom:12px}
+.pass-mid{display:flex;align-items:flex-end;justify-content:space-between;margin:34px 0 22px;gap:16px}
+.pct{font-family:var(--serif);font-size:64px;line-height:1;font-weight:400}
+.pct sup{font-size:24px;color:var(--gold2)}
+.pass-mid span{color:var(--soft);font-size:13.5px;text-align:right}
+.segs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.segs i{height:6px;border-radius:9px;background:rgba(255,255,255,.14);transition:.4s}
+.segs i.on{background:linear-gradient(90deg,var(--gold2),var(--gold));box-shadow:0 0 12px rgba(216,178,106,.6)}
+.pass-foot{display:flex;justify-content:space-between;margin-top:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.pass-foot b{color:#fff;letter-spacing:.08em}
+@media(max-width:900px){.pass{transform:none}}
+
+/* welcome quote */
+.quote{border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding:38px 0;text-align:center}
+.quote p{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.6vw,28px);line-height:1.4;margin:0 auto;max-width:820px;color:#dfe8f1}
+.quote p::before{content:"“";color:var(--gold)}.quote p::after{content:"”";color:var(--gold)}
+
+/* ---------- SECTION HEAD ---------- */
+section{padding-top:90px}
+.sh{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:34px}
+.sh h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,54px);line-height:1.02;letter-spacing:-.015em;margin:14px 0 0}
+.sh p{margin:0;color:var(--soft);max-width:340px}
+@media(max-width:760px){.sh{grid-template-columns:1fr}}
+
+/* ---------- JOURNEY TIMELINE ---------- */
+.journey{position:relative;padding-left:76px}
+.rail{position:absolute;left:27px;top:10px;bottom:10px;width:2px;background:rgba(255,255,255,.1);border-radius:2px}
+.rail i{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(var(--gold2),var(--gold));box-shadow:0 0 14px rgba(216,178,106,.6);transition:height .6s ease;border-radius:2px}
+.stage{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:6px 0 14px;position:relative}
+.stage:not(:first-of-type){margin-top:44px}
+.node{position:relative;margin-bottom:16px}
+.dot{position:absolute;left:-76px;top:22px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);border:1.5px solid rgba(255,255,255,.16);font-family:var(--serif);font-size:22px;color:var(--soft);transition:.35s;z-index:1}
+.node.done .dot{background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:transparent;color:#1b1407;box-shadow:0 0 0 6px rgba(216,178,106,.15)}
+.node.done .dot .n{display:none}
+.dot svg{display:none;width:22px;height:22px}
+.node.done .dot svg{display:block}
+.panel{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--edge);border-radius:22px;padding:24px 26px;display:grid;grid-template-columns:auto 1fr;gap:20px;transition:border-color .3s,transform .3s}
+.panel:hover{border-color:rgba(216,178,106,.35)}
+.node.done .panel{border-color:rgba(54,211,153,.35)}
+.picon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(43,184,240,.22),rgba(10,111,168,.12));border:1px solid rgba(43,184,240,.3);color:#8fdcff}
+.picon.gold{background:linear-gradient(135deg,rgba(241,217,163,.22),rgba(216,178,106,.08));border-color:rgba(216,178,106,.35);color:var(--gold2)}
+.picon svg{width:24px;height:24px}
+.panel h3{margin:2px 0 6px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.panel .req{display:inline-block;margin-left:8px;vertical-align:middle;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffb08a;border:1px solid rgba(255,176,138,.4);padding:3px 8px;border-radius:999px}
+.panel p{margin:0;color:var(--soft);font-size:14.5px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.facts span{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#dbe5ee;background:rgba(255,255,255,.05);border:1px solid var(--edge);padding:7px 12px;border-radius:10px}
+.facts svg{width:15px;height:15px;color:var(--gold2)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:.2s;border:1.5px solid transparent}
+.a::after{content:"→";transition:transform .2s}
+.a:hover::after{transform:translateX(3px)}
+.a-pri{background:linear-gradient(135deg,#1ea7e6,var(--blue));color:#fff;box-shadow:0 8px 22px rgba(30,167,230,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+.a-pri:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(30,167,230,.38)}
+.a-sec{border-color:rgba(143,220,255,.45);color:#bfeaff;background:rgba(43,184,240,.07)}
+.a-sec:hover{background:rgba(43,184,240,.16);border-color:#8fdcff}
+.done-btn{margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 16px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.28);background:transparent;color:var(--soft);font:700 14px var(--sans);cursor:pointer;transition:.2s}
+.done-btn:hover{border-style:solid;border-color:var(--ok);color:var(--ok)}
+.done-btn .c{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center}
+.done-btn .c svg{width:11px;height:11px;opacity:0}
+.node.done .done-btn{background:rgba(54,211,153,.14);border:1.5px solid var(--ok);color:var(--ok)}
+.node.done .done-btn .c svg{opacity:1}
+@media(max-width:700px){
+  .journey{padding-left:52px}.rail{left:19px}
+  .dot{left:-52px;width:40px;height:40px;font-size:17px;top:20px}
+  .panel{grid-template-columns:1fr;padding:20px}
+  .picon{width:44px;height:44px}
+  .a{flex:1 1 100%;justify-content:center}
+  .done-btn{margin-left:0;flex:1 1 100%;justify-content:center}
+}
+
+/* ---------- HELP BAND ---------- */
+.help{margin-top:90px;border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#0e3a5f,#0a2540 60%,#0b1d31);border:1px solid rgba(255,255,255,.1)}
+.help::before{content:"";position:absolute;right:-80px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(37,211,102,.25),transparent 65%)}
+.help>*{position:relative}
+.help h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.2vw,38px);margin:10px 0 8px;line-height:1.1}
+.help p{margin:0;color:var(--soft)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7ff0b0}
+.live i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.b-wa{background:var(--wa);color:#fff;box-shadow:0 12px 30px rgba(37,211,102,.35);min-height:56px;padding:15px 28px;font-size:16px}
+.b-wa:hover{transform:translateY(-2px)}
+@media(max-width:760px){.help{grid-template-columns:1fr;padding:30px 24px}.b-wa{width:100%}}
+
+/* ---------- CONTACTS BENTO ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{border:1.5px solid var(--edge);background:rgba(255,255,255,.03);color:var(--soft);font:600 13.5px var(--sans);padding:9px 16px;border-radius:999px;cursor:pointer;transition:.2s}
+.filters button:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.filters button.on{background:#fff;color:#0b2239;border-color:#fff}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.bento{grid-template-columns:1fr}}
+.dept{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--edge);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:16px;transition:.25s}
+.dept:hover{border-color:rgba(143,220,255,.35);transform:translateY(-2px)}
+.dept.hide{display:none}
+.dept.feat{grid-column:span 2;background:linear-gradient(135deg,#1a4366,#0d2a45);border-color:rgba(216,178,106,.35)}
+@media(max-width:600px){.dept.feat{grid-column:auto}}
+.dh{display:flex;gap:14px;align-items:center}
+.dh .picon{width:46px;height:46px;border-radius:14px}
+.dh .picon svg{width:21px;height:21px}
+.dept h4{margin:0;font-size:16px;font-weight:600}
+.dept small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.dept .acts{margin-top:auto}
+.dept .a{min-height:42px;padding:9px 14px;font-size:13.5px;flex:1 1 auto;justify-content:center}
+.dir{display:flex;justify-content:center;margin-top:20px}
+
+/* ---------- REFERENCE TABS ---------- */
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px;background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:16px;margin-bottom:16px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;color:var(--soft);font:600 14px var(--sans);padding:12px 16px;border-radius:11px;cursor:pointer;transition:.2s;white-space:nowrap}
+.tabs button svg{width:17px;height:17px}
+.tabs button:hover{color:#fff}
+.tabs button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1407;box-shadow:0 6px 18px rgba(216,178,106,.25)}
+.tp{display:none;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--edge);border-radius:22px;padding:30px;color:#d5dfe9;font-size:15px}
+.tp.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tp h5{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px}
+.tp h5:first-child{margin-top:0}
+.tp ol{margin:0;padding-left:20px}.tp li{margin:6px 0}
+.tp p{margin:0}
+.fee{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fee div{background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:16px;padding:18px}
+.fee b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;color:var(--gold2);line-height:1.1}
+.fee small{color:var(--soft);font-size:13px}
+@media(max-width:700px){.fee{grid-template-columns:1fr 1fr}.tp{padding:22px}}
+.groups{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+footer{margin-top:110px;border-top:1px solid var(--edge);padding:36px 0 110px;color:var(--dim);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+
+/* mobile app bar */
+.appbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;border-radius:20px;background:rgba(11,23,38,.88);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.appbar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--soft);padding:6px 0;border-radius:12px}
+.appbar a svg{width:21px;height:21px}
+.appbar a.wa{background:var(--wa);color:#fff}
+@media(max-width:700px){.appbar{display:grid}.top .ghost{display:none}}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.pass::after{animation:none}}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="grain"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.9 7.5 9 4.3-1.1 7.5-4.6 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+  <symbol id="badge" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="shirt" viewBox="0 0 24 24"><path d="M8 3.5 3.5 6l1.8 4 2.2-1v11.5h9V9l2.2 1 1.8-4L16 3.5a4 4 0 0 1-8 0Z"/></symbol>
+  <symbol id="grad" viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.5 3.4 2.2 5.5 2.2s4-.7 5.5-2.2V11M21.5 9v5"/></symbol>
+  <symbol id="laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.5"/><path d="M2.5 19h19"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.7-3 3-4.8 6-4.8s5.3 1.8 6 4.8"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.5 14.8c2.3.2 3.9 1.7 4.5 4.2"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h6M7 13.5h4"/></symbol>
+  <symbol id="wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="4" y="8" width="16.5" height="11" rx="2.5"/><path d="M16 13.5h1.5"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.7-3.5M4 13a8 8 0 0 0 14.7 3.5"/><path d="M5 3.5v4h4M19 20.5v-4h-4"/></symbol>
+  <symbol id="building" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 8h8v13M8 8v.01M8 12v.01M8 16v.01M16 12v.01M16 16v.01M2 21h20"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="crane" viewBox="0 0 24 24"><path d="M5 21V4h14M5 8h14M9 4l-4 4M15 8v5M13 13h4v3h-4z"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4zM9 4v14M15 6v14"/></symbol>
+  <symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.4-4.2a8.5 8.5 0 1 1 15.6-4.5Z"/><path d="M9 8.5c.3 2.9 2.6 5.3 5.6 5.9l1.2-1.4-1.9-1-1 .9c-1-.5-1.8-1.3-2.3-2.3l.9-1-1-1.9z"/></symbol>
+</svg>
+
+<header class="wrap">
+  <div class="top">
+    <div class="logo"><img src="../assets/propnex-malaysia-logo.png" alt="PropNex Malaysia" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span>PropNex Malaysia</span></div>
+    <a class="ghost" href="https://wa.me/60123808954"><svg class="i"><use href="#wa"/></svg>Ask Negotiator Affairs</a>
+  </div>
+  <div class="hero">
+    <div class="rv">
+      <span class="eyebrow">New Joiner · Onboarding Journey</span>
+      <h1>Your story at <span class="g">PropNex</span> starts today.</h1>
+      <p>Five steps stand between you and your first client. Follow the journey below, tap each button to complete it, and watch your welcome pass fill up.</p>
+      <div class="cta">
+        <a class="b b-gold" href="#journey">Begin my journey <svg class="i"><use href="#arrow"/></svg></a>
+        <a class="b b-line" href="#contacts">Find a contact</a>
+      </div>
+    </div>
+    <div class="pass-wrap rv">
+      <div class="pass" aria-live="polite">
+        <div class="pass-top"><div><small>Welcome Pass</small><b>New PropNexian</b></div><div class="chip"></div></div>
+        <div class="pass-mid"><div class="pct" id="pct">0<sup>%</sup></div><span id="pass-text">Onboarding<br>not started yet</span></div>
+        <div class="segs" id="segs"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pass-foot"><span>PropNex Malaysia</span><span>Status <b id="status">Onboarding</b></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="quote rv"><p>Welcome to the PropNex family. Take your first days one step at a time. Our team is here to support you throughout your journey.</p></div>
+
+  <!-- JOURNEY -->
+  <section id="journey">
+    <div class="sh rv"><div><span class="eyebrow">The Journey</span><h2>Five steps.<br>One great start.</h2></div><p>Tap the blue buttons to open each link. When you've finished a step, tap “Mark as done”.</p></div>
+    <div class="journey">
+      <div class="rail"><i id="rail"></i></div>
+
+      <div class="stage rv">Stage 1 · First 3 working days</div>
+
+      <div class="node rv" data-key="groups">
+        <div class="dot"><span class="n">1</span><svg class="i"><use href="#check"/></svg></div>
+        <div class="panel"><div class="picon"><svg class="i"><use href="#chat"/></svg></div><div>
+          <h3>Join the company WhatsApp groups <span class="req">Required</span></h3>
+          <p>Your line to announcements, training and Negotiator Affairs updates.</p>
+          <div class="acts">
+            <a class="a a-pri" href="https://chat.whatsapp.com/BfPILKjP6rF5ccClgMdH34">Join Announcements</a>
+            <a class="a a-pri" href="https://chat.whatsapp.com/BxqttUdO0qe6AikUBOSPFD">Join Event &amp; Training</a>
+            <a class="a a-pri" href="https://chat.whatsapp.com/LGshnxSxA8SGDrjroJBvI1">Join NA Updates</a>
+            <button class="done-btn"><span class="c"><svg class="i"><use href="#check"/></svg></span><span class="t">Mark as done</span></button>
+          </div></div></div>
+      </div>
+
+      <div class="node rv" data-key="form">
+        <div class="dot"><span class="n">2</span><svg class="i"><use href="#check"/></svg></div>
+        <div class="panel"><div class="picon"><svg class="i"><use href="#doc"/></svg></div><div>
+          <h3>Return the Acknowledgement &amp; Indemnity Form <span class="req">Required</span></h3>
+          <p>Download, sign and email it to HR. Keep a copy for your records.</p>
+          <div class="acts">
+            <a class="a a-pri" href="https://drive.google.com/file/d/1hIIyO7xeFzy7l_z6sBQHltCpIcA282SR/view?usp=drive_link">Download form</a>
+            <a class="a a-sec" href="mailto:hr@propnexmalaysia.net?subject=Completed%20Mandatory%20Form">Email to HR</a>
+            <button class="done-btn"><span class="c"><svg class="i"><use href="#check"/></svg></span><span class="t">Mark as done</span></button>
+          </div></div></div>
+      </div>
+
+      <div class="node rv" data-key="pdpa">
+        <div class="dot"><span class="n">3</span><svg class="i"><use href="#check"/></svg></div>
+        <div class="panel"><div class="picon"><svg class="i"><use href="#shield"/></svg></div><div>
+          <h3>Read the PDPA memo <span class="req">Required</span></h3>
+          <p>How we collect, use and protect client and prospect data, the right way.</p>
+          <div class="acts">
+            <a class="a a-pri" href="https://drive.google.com/file/d/1ks0U7xJsPzaVBvD1OkX4sbBSpl0rRKC9/view?usp=drive_link">Read the memo</a>
+            <button class="done-btn"><span class="c"><svg class="i"><use href="#check"/></svg></span><span class="t">Mark as done</span></button>
+          </div></div></div>
+      </div>
+
+      <div class="stage rv">Stage 2 · Within your first month</div>
+
+      <div class="node rv" data-key="photo">
+        <div class="dot"><span class="n">4</span><svg class="i"><use href="#check"/></svg></div>
+        <div class="panel"><div class="picon gold"><svg class="i"><use href="#camera"/></svg></div><div>
+          <h3>Book your corporate photoshoot</h3>
+          <p>Your official portrait for your profile, name card and marketing materials.</p>
+          <div class="facts">
+            <span><svg class="i"><use href="#clock"/></svg>Tuesdays, 11 AM – 1 PM</span>
+            <span><svg class="i"><use href="#pin"/></svg>B-21-3, Block B, Jaya One</span>
+            <span><svg class="i"><use href="#shirt"/></svg>White shirt · black bottoms · black shoes</span>
+          </div>
+          <div class="acts">
+            <a class="a a-pri" href="https://forms.gle/B93D1Xa5xJb9Tkhw5">Book a session</a>
+            <button class="done-btn"><span class="c"><svg class="i"><use href="#check"/></svg></span><span class="t">Mark as done</span></button>
+          </div></div></div>
+      </div>
+
+      <div class="node rv" data-key="ren">
+        <div class="dot"><span class="n">5</span><svg class="i"><use href="#check"/></svg></div>
+        <div class="panel"><div class="picon gold"><svg class="i"><use href="#badge"/></svg></div><div>
+          <h3>Begin your REN or PEA registration</h3>
+          <p>Negotiator Affairs will confirm the right route and documents for you.</p>
+          <div class="facts">
+            <span><svg class="i"><use href="#grad"/></svg>2-day NCC course</span>
+            <span><svg class="i"><use href="#doc"/></svg>Contract, NRIC, photo, certificates</span>
+          </div>
+          <div class="acts">
+            <a class="a a-pri" href="https://wa.me/60123808954">Contact NA to start</a>
+            <a class="a a-sec" href="#reference" data-tab="reg">View all steps</a>
+            <button class="done-btn"><span class="c"><svg class="i"><use href="#check"/></svg></span><span class="t">Mark as done</span></button>
+          </div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HELP -->
+  <div class="help rv">
+    <div>
+      <span class="live"><i></i>Here to help · Mon–Fri, 8 AM – 5 PM</span>
+      <h3>Stuck on anything? Message Negotiator Affairs.</h3>
+      <p>Joining, registration, photoshoot or name cards. One message, and we'll guide you. 012-380 8954.</p>
+    </div>
+    <a class="b b-wa" href="https://wa.me/60123808954"><svg class="i"><use href="#wa"/></svg>WhatsApp NA now</a>
+  </div>
+
+  <!-- CONTACTS -->
+  <section id="contacts">
+    <div class="sh rv"><div><span class="eyebrow">Directory</span><h2>Every team,<br>one tap away.</h2></div><p>Filter by what you need, then tap to WhatsApp, call or email the team directly.</p></div>
+    <div class="filters rv" id="filters">
+      <button class="on" data-f="all">All teams</button>
+      <button data-f="start">Getting started</button>
+      <button data-f="sales">Sales &amp; claims</button>
+      <button data-f="support">Support</button>
+    </div>
+    <div class="bento" id="bento">
+      <div class="dept feat rv" data-c="start"><div class="dh"><div class="picon gold"><svg class="i"><use href="#users"/></svg></div><div><h4>Negotiator Affairs (NA)</h4><small>Joining · REN/PEA · photoshoot · name cards · your first contact for anything</small></div></div>
+        <div class="acts"><a class="a a-pri" href="https://wa.me/60123808954">WhatsApp NA</a><a class="a a-sec" href="mailto:hr@propnexmalaysia.net">Email</a></div></div>
+      <div class="dept rv" data-c="start"><div class="dh"><div class="picon"><svg class="i"><use href="#grad"/></svg></div><div><h4>Event &amp; Training</h4><small>Registration, schedule, events</small></div></div>
+        <div class="acts"><a class="a a-pri" href="https://wa.me/60179497954">Hotline 1</a><a class="a a-sec" href="https://wa.me/60129855066">Hotline 2</a></div></div>
+      <div class="dept rv" data-c="sales"><div class="dh"><div class="picon"><svg class="i"><use href="#home"/></svg></div><div><h4>Subsales: Sales &amp; Claims</h4><small>Cases, LOF, claims, payout</small></div></div>
+        <div class="acts"><a class="a a-pri" href="https://wa.me/60176384941">Sales</a><a class="a a-sec" href="https://wa.me/60176552308">Claims</a></div></div>
+      <div class="dept rv" data-c="sales"><div class="dh"><div class="picon"><svg class="i"><use href="#map"/></svg></div><div><h4>Subsales: Sector</h4><small>Open house, auction, sector training</small></div></div>
+        <div class="acts"><a class="a a-pri" href="https://wa.me/60127922527">WhatsApp</a><a class="a a-sec" href="mailto:propnexsubsales@propnexmalaysia.net">Email</a></div></div>
+      <div class="dept rv" data-c="sales"><div class="dh"><div class="picon"><svg class="i"><use href="#crane"/></svg></div><div><h4>Project Sales &amp; Claims</h4><small>Submission, booking, claims, payout</small></div></div>
+        <div class="acts"><a class="a a-pri" href="https://wa.me/60177017954">Project sales</a><a class="a a-sec" href="https://wa.me/60126533241">Project claims</a></div></div>
+      <div class="dept rv" data-c="support"><div class="dh"><div class="picon"><svg class="i"><use href="#building"/></svg></div><div><h4>Administration</h4><small>Office, courier, LOF, merchandise</small></div></div>
+        <div class="acts"><a class="a a-pri" href="tel:+60379542233">Call 03-7954 2233</a><a class="a a-sec" href="mailto:info@propnex.com">Email</a></div></div>
+      <div class="dept rv" data-c="support"><div class="dh"><div class="picon gold"><svg class="i"><use href="#route"/></svg></div><div><h4>Operations</h4><small>Overriding, awards, SOP, listings, branches</small></div></div>
+        <div class="acts"><a class="a a-pri" href="https://wa.me/60129577464">Najwa</a><a class="a a-sec" href="https://wa.me/60147220434">Winnie</a><a class="a a-sec" href="https://wa.me/60122127081">Kame</a></div></div>
+      <div class="dept rv" data-c="support"><div class="dh"><div class="picon"><svg class="i"><use href="#laptop"/></svg></div><div><h4>IT Support</h4><small>Portal, PropNex app, VOM, Sales Suites</small></div></div>
+        <div class="acts"><a class="a a-pri" href="https://wa.me/60126008954">WhatsApp</a><a class="a a-sec" href="mailto:operations@propnexmalaysia.net">Email</a></div></div>
+      <div class="dept rv" data-c="support"><div class="dh"><div class="picon gold"><svg class="i"><use href="#spark"/></svg></div><div><h4>Marketing</h4><small>Posters, videos, studio rental</small></div></div>
+        <div class="acts"><a class="a a-pri" href="https://wa.me/60126056467">WhatsApp</a></div></div>
+      <div class="dept feat rv" data-c="all"><div class="dh"><div class="picon gold"><svg class="i"><use href="#doc"/></svg></div><div><h4>Full company directory</h4><small>Every department and branch contact in one PDF. Save it to your phone.</small></div></div>
+        <div class="acts"><a class="a a-pri" href="https://drive.google.com/file/d/1bDeXcCd6XlvXkzJ4FjkEq42_n6iBpwi7/view?usp=drive_link">Download directory (PDF)</a></div></div>
+    </div>
+  </section>
+
+  <!-- REFERENCE -->
+  <section id="reference">
+    <div class="sh rv"><div><span class="eyebrow">Good to know</span><h2>The details,<br>when you need them.</h2></div><p>Tap a topic to see the details.</p></div>
+    <div class="tabs rv" id="tabs">
+      <button class="on" data-t="reg"><svg class="i"><use href="#badge"/></svg>Registration</button>
+      <button data-t="card"><svg class="i"><use href="#card"/></svg>Name cards</button>
+      <button data-t="groups"><svg class="i"><use href="#users"/></svg>More groups</button>
+      <button data-t="fees"><svg class="i"><use href="#wallet"/></svg>Fees</button>
+      <button data-t="renew"><svg class="i"><use href="#refresh"/></svg>Renewal</button>
+    </div>
+    <div class="tp on rv" id="t-reg">
+      <h5>New REN · Malaysian</h5>
+      <ol>
+        <li>Complete the two-day NCC with an LPEPH-appointed association.</li>
+        <li>Send your NCC certificate to NA and sign the Contract for Service.</li>
+        <li>Generate a recent bankruptcy report, only after signing.</li>
+        <li>Submit your NRIC (front and back), passport photo and education certificate. NA files with LPEPH.</li>
+      </ol>
+      <h5>New REN · Non-Malaysian</h5>
+      <p>As above, plus passport (main and visa pages), a work permit stating “Real Estate Negotiator at PropNex Realty Sdn Bhd” (Resident Pass or Spouse Visa only), Diploma or higher, and a Statutory Declaration.</p>
+      <h5>PEA, or transferring from another agency</h5>
+      <p>Contact Negotiator Affairs for your specific steps.</p>
+    </div>
+    <div class="tp" id="t-card">
+      <h5>When you can order</h5>
+      <p>Once your registration is active, your transfer to PropNex is approved, and your photoshoot is complete. NA will send the order link.</p>
+      <h5>Timing</h5>
+      <p>Your first two boxes are complimentary. Weekly cut-off is Wednesday, 12 noon. Printing takes up to seven working days.</p>
+    </div>
+    <div class="tp" id="t-groups">
+      <p>Optional groups, based on your business focus.</p>
+      <div class="groups">
+        <a class="a a-sec" href="https://chat.whatsapp.com/EJ1hM606bPaIckZpQ6KyFx">ABC Listing</a>
+        <a class="a a-sec" href="https://chat.whatsapp.com/F9FgeQpi8SsGcJS9gSicEA">PropNex Listing</a>
+        <a class="a a-sec" href="https://chat.whatsapp.com/GnUec1ERU7WA6SyEQEpmd9">Project</a>
+        <a class="a a-sec" href="https://chat.whatsapp.com/CfqMqqBsqwh55osDPyJKwC?s=sw&amp;p=a&amp;mlu=4&amp;ilr=4">Open House</a>
+        <a class="a a-sec" href="https://chat.whatsapp.com/LvIECiHw4L55nWAn5AlaDn">Area Focus</a>
+        <a class="a a-sec" href="https://chat.whatsapp.com/D8GnG2Vbt5O8Y2zTpqDDKB">Sector Focus</a>
+      </div>
+    </div>
+    <div class="tp" id="t-fees">
+      <div class="fee">
+        <div><b>RM388</b><small>Joining fee (non-refundable)</small></div>
+        <div><b>RM648</b><small>NCC course, incl. SST</small></div>
+        <div><b>RM100</b><small>Transfer from another agency</small></div>
+        <div><b>RM45+</b><small>Name card reprints</small></div>
+      </div>
+      <p style="margin-top:16px;color:var(--soft)">Payments are made only to PropNex Realty Sdn Bhd. NA will provide account details.</p>
+    </div>
+    <div class="tp" id="t-renew">
+      <p>Renewals run from October to March. REN holders attend RRP; PEA holders complete CPD hours. Negotiator Affairs will advise on timing.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>PropNex Malaysia</b> · New Joiner Hub<br>Where this page differs from an official memo, the memo applies.</div>
+    <div>Last updated [DD Month YYYY]<br>Negotiator Affairs · 012-380 8954</div>
+  </div>
+</footer>
+
+<nav class="appbar" aria-label="Quick links">
+  <a href="#journey"><svg class="i"><use href="#route"/></svg>Journey</a>
+  <a href="#contacts"><svg class="i"><use href="#users"/></svg>Contacts</a>
+  <a href="#reference"><svg class="i"><use href="#info"/></svg>Details</a>
+  <a class="wa" href="https://wa.me/60123808954"><svg class="i"><use href="#wa"/></svg>Ask NA</a>
+</nav>
+
+<script>
+(function(){
+  var KEY='pn-welcome-v3',saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var nodes=[].slice.call(document.querySelectorAll('.node'));
+  var segs=[].slice.call(document.querySelectorAll('#segs i'));
+  function update(){
+    var d=0,last=-1;
+    nodes.forEach(function(n,i){var on=n.classList.contains('done');if(on){d++;last=i;}
+      n.querySelector('.done-btn .t').textContent=on?'Completed':'Mark as done';});
+    segs.forEach(function(s,i){s.classList.toggle('on',i<d)});
+    var p=Math.round(d/nodes.length*100);
+    document.getElementById('pct').innerHTML=p+'<sup>%</sup>';
+    document.getElementById('pass-text').innerHTML=d===0?'Onboarding<br>not started yet':d===nodes.length?'All steps<br>complete':d+' of '+nodes.length+'<br>steps complete';
+    document.getElementById('status').textContent=d===nodes.length?'Ready':'Onboarding';
+    // rail fill to last completed node
+    var rail=document.getElementById('rail'),box=document.querySelector('.journey .rail');
+    if(last<0){rail.style.height='0px'}else{
+      var dot=nodes[last].querySelector('.dot');
+      var h=dot.getBoundingClientRect().top+dot.offsetHeight/2-box.getBoundingClientRect().top;
+      rail.style.height=Math.max(0,h)+'px';
+    }
+  }
+  nodes.forEach(function(n){
+    if(saved[n.dataset.key])n.classList.add('done');
+    n.querySelector('.done-btn').addEventListener('click',function(){
+      var on=n.classList.toggle('done');saved[n.dataset.key]=on;
+      try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}update();
+    });
+  });
+  window.addEventListener('resize',update);window.addEventListener('load',update);update();
+
+  // filters
+  var fb=[].slice.call(document.querySelectorAll('#filters button')),depts=[].slice.call(document.querySelectorAll('.dept'));
+  fb.forEach(function(b){b.addEventListener('click',function(){
+    fb.forEach(function(x){x.classList.toggle('on',x===b)});
+    depts.forEach(function(d){d.classList.toggle('hide',b.dataset.f!=='all'&&d.dataset.c!==b.dataset.f&&d.dataset.c!=='all')});
+  })});
+
+  // tabs
+  var tb=[].slice.call(document.querySelectorAll('#tabs button'));
+  function openTab(t){tb.forEach(function(x){x.classList.toggle('on',x.dataset.t===t)});
+    [].forEach.call(document.querySelectorAll('.tp'),function(p){var on=p.id==='t-'+t;p.classList.toggle('on',on);if(on)p.classList.add('in')});}
+  tb.forEach(function(b){b.addEventListener('click',function(){openTab(b.dataset.t)})});
+  [].forEach.call(document.querySelectorAll('[data-tab]'),function(a){a.addEventListener('click',function(){openTab(a.dataset.tab)})});
+
+  // reveal
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.06});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
