@@ -135,6 +135,24 @@ section{padding-top:76px}
 .feature .img .ico{position:absolute;left:26px;bottom:-24px;border:4px solid #fff;width:56px;height:56px}
 .feature .inner{padding:38px 26px 26px;display:flex;flex-direction:column;flex:1}
 
+
+/* more groups */
+.more-groups{margin-top:22px;background:linear-gradient(135deg,#fffaf0,#fff);border:1.5px solid var(--gold2);border-radius:22px;padding:26px;box-shadow:var(--sh1)}
+.mg-head{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.mg-head h3{margin:0;font-size:19px;color:var(--navy)}
+.mg-head p{margin:2px 0 0;color:var(--body);font-size:14.5px}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.ggrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.ggrid{grid-template-columns:1fr}.more-groups{padding:20px}}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px}
+.gcard .ico{width:42px;height:42px;border-radius:12px}
+.gcard .ico svg{width:19px;height:19px}
+.gtxt{flex:1;min-width:0}
+.gtag{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.gcard h4{margin:1px 0 0;font-size:15px}
+.gcard small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+.gcard .btn{min-height:40px;padding:8px 14px;flex:none}
+
 /* help band */
 .band{margin-top:76px;border-radius:26px;overflow:hidden;position:relative;color:#fff;padding:46px;
   background:
@@ -279,7 +297,7 @@ footer b{color:#fff}
         <div class="top"><div class="ico"><svg class="i"><use href="#i-chat"/></svg></div><span class="tag">Required</span></div>
         <div class="stepno">Step 01</div>
         <h3>Join the company WhatsApp groups</h3>
-        <p>Stay updated with announcements, training and Negotiator Affairs news.</p>
+        <p>Stay updated with announcements, training and Negotiator Affairs news. <a href="#more-groups" style="color:var(--blue);font-weight:600">More groups below ↓</a></p>
         <span class="tap">Tap a button to open</span><div class="actions">
           <a class="btn primary" href="https://chat.whatsapp.com/BfPILKjP6rF5ccClgMdH34">Join Announcements</a>
           <a class="btn primary" href="https://chat.whatsapp.com/BxqttUdO0qe6AikUBOSPFD">Join Event &amp; Training</a>
@@ -306,6 +324,18 @@ footer b{color:#fff}
         <span class="tap">Tap a button to open</span><div class="actions"><a class="btn primary" href="https://drive.google.com/file/d/1ks0U7xJsPzaVBvD1OkX4sbBSpl0rRKC9/view?usp=drive_link">Read the memo</a></div>
         <button class="mark"><span class="box"><svg class="i"><use href="#i-check"/></svg></span>Mark as done</button>
       </article>
+    </div>
+  
+    <div class="more-groups rv" id="more-groups">
+      <div class="mg-head"><div class="ico gold"><svg class="i"><use href="#i-users"/></svg></div><div><h3>More WhatsApp groups to join</h3><p>Recommended for listings, projects and co-broke deals. Join the ones that match your business.</p></div></div>
+      <div class="ggrid">
+      <div class="gcard rv"><div class="ico "><svg class="i"><use href="#i-chat"/></svg></div><div class="gtxt"><span class="gtag">Listing</span><h4>ABC Listing</h4><small>Sales listings and leads</small></div><a class="btn primary" href="https://chat.whatsapp.com/EJ1hM606bPaIckZpQ6KyFx">Join</a></div>
+      <div class="gcard rv"><div class="ico "><svg class="i"><use href="#i-chat"/></svg></div><div class="gtxt"><span class="gtag">Listing</span><h4>PropNex Listing</h4><small>Open listings and internal co-agency</small></div><a class="btn primary" href="https://chat.whatsapp.com/F9FgeQpi8SsGcJS9gSicEA">Join</a></div>
+      <div class="gcard rv"><div class="ico gold"><svg class="i"><use href="#i-badge"/></svg></div><div class="gtxt"><span class="gtag">Projects</span><h4>PropNex × Project</h4><small>Project briefings and updates</small></div><a class="btn primary" href="https://chat.whatsapp.com/GnUec1ERU7WA6SyEQEpmd9">Join</a></div>
+      <div class="gcard rv"><div class="ico gold"><svg class="i"><use href="#i-pin"/></svg></div><div class="gtxt"><span class="gtag">Projects</span><h4>PropNex × Open House</h4><small>For open-house hosts and participants</small></div><a class="btn primary" href="https://chat.whatsapp.com/CfqMqqBsqwh55osDPyJKwC?s=sw&amp;p=a&amp;mlu=4&amp;ilr=4">Join</a></div>
+      <div class="gcard rv"><div class="ico navy"><svg class="i"><use href="#i-users"/></svg></div><div class="gtxt"><span class="gtag">Area</span><h4>Area Focus Team</h4><small>Co-broke opportunities in your area</small></div><a class="btn primary" href="https://chat.whatsapp.com/LvIECiHw4L55nWAn5AlaDn">Join</a></div>
+      <div class="gcard rv"><div class="ico navy"><svg class="i"><use href="#i-pin"/></svg></div><div class="gtxt"><span class="gtag">Area</span><h4>Sector Focus Team</h4><small>Open listings and sector briefings</small></div><a class="btn primary" href="https://chat.whatsapp.com/D8GnG2Vbt5O8Y2zTpqDDKB">Join</a></div>
+      </div>
     </div>
   </section>
 
@@ -389,18 +419,7 @@ footer b{color:#fff}
       <details><summary><span class="ico gold"><svg class="i"><use href="#i-card"/></svg></span>Name cards<span class="chev"><svg class="i" style="width:16px;height:16px"><use href="#i-down"/></svg></span></summary><div class="d">
         Available once your registration is active, your transfer to PropNex is approved, and your photoshoot is complete. NA will send the order link. Your first two boxes are complimentary. Weekly cut-off is Wednesday, 12 noon; printing takes up to seven working days.
       </div></details>
-      <details><summary><span class="ico"><svg class="i"><use href="#i-users"/></svg></span>Additional WhatsApp groups<span class="chev"><svg class="i" style="width:16px;height:16px"><use href="#i-down"/></svg></span></summary><div class="d">
-        Optional, based on your business focus.
-        <div class="chips">
-          <a class="btn" href="https://chat.whatsapp.com/EJ1hM606bPaIckZpQ6KyFx">ABC Listing</a>
-          <a class="btn" href="https://chat.whatsapp.com/F9FgeQpi8SsGcJS9gSicEA">PropNex Listing</a>
-          <a class="btn" href="https://chat.whatsapp.com/GnUec1ERU7WA6SyEQEpmd9">Project</a>
-          <a class="btn" href="https://chat.whatsapp.com/CfqMqqBsqwh55osDPyJKwC?s=sw&amp;p=a&amp;mlu=4&amp;ilr=4">Open House</a>
-          <a class="btn" href="https://chat.whatsapp.com/LvIECiHw4L55nWAn5AlaDn">Area Focus</a>
-          <a class="btn" href="https://chat.whatsapp.com/D8GnG2Vbt5O8Y2zTpqDDKB">Sector Focus</a>
-        </div>
-      </div></details>
-      <details><summary><span class="ico navy"><svg class="i"><use href="#i-wallet"/></svg></span>Fees<span class="chev"><svg class="i" style="width:16px;height:16px"><use href="#i-down"/></svg></span></summary><div class="d">
+            <details><summary><span class="ico navy"><svg class="i"><use href="#i-wallet"/></svg></span>Fees<span class="chev"><svg class="i" style="width:16px;height:16px"><use href="#i-down"/></svg></span></summary><div class="d">
         <table class="fees">
           <tr><td>Joining fee (non-refundable)</td><td>RM388</td></tr>
           <tr><td>NCC course, incl. SST</td><td>RM648</td></tr>
